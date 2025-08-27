@@ -35,12 +35,16 @@ app.post("/send", async (req, res) => {
       `,
     });
 
-    res.json({ success: true, message: "✅ Email envoyé avec succès !" });
+    res.json({ success: true, message: " Email envoyé avec succès !" });
   } catch (error) {
     console.error(" Erreur :", error);
     res.status(500).json({ success: false, message: "Erreur lors de l'envoi de l'email." });
   }
 });
+
+app.get("/", async (req, res) => {
+   res.json({ message: " Hello world !" });
+})
 
 app.listen(process.env.PORT || 5000, () => {
   console.log(`Backend lancé sur http://localhost:${process.env.PORT || 5000}`);
